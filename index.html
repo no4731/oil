@@ -23,10 +23,12 @@ select,input[type=search],textarea{min-height:44px;width:100%;border:1px solid v
 </style></head><body><script>try{const c=localStorage.getItem("fuel-c");if(/^#[0-9a-f]{6}$/.test(c)){document.documentElement.style.setProperty("--c",c);document.querySelector("meta[name=theme-color]").content=c}}catch{}</script>
 <style>
 header{background:var(--red);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}
-h1{font-size:clamp(24px,7.6vw,34px);margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-#cb{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #ffffff80;border-radius:22px;background:none;color:#fff;font-size:15px;cursor:pointer}
-#cb i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:conic-gradient(#e5432c,#f0a400,#2a9d4e,#1f6fe0,#8a45c8,#e5432c)}
+h1{font-size:clamp(22px,7.2vw,34px);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:14px}
+h1{flex:1;word-break:keep-all}
+.tb{flex:none;width:48px;min-height:48px;padding:4px 0 2px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:10px;background:#0003;color:#fff;font-size:13px;line-height:1.2;cursor:pointer}
+.tb i,.tb svg{width:20px;height:20px}.tb i{border-radius:50%;border:2px solid #fff;background:conic-gradient(#e5432c,#f0a400,#2a9d4e,#1f6fe0,#8a45c8,#e5432c)}
+#sm{margin:0 0 10px;background:#fff;color:#1f1715;border-radius:10px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}#sm:empty{display:none}
 #cs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border-radius:12px;padding:8px;margin-bottom:10px}#cs[hidden]{display:none}
 #cs button{flex:1 0 76px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:2px solid #0000;border-radius:9px;background:none;color:#1f1715;font-size:15px;cursor:pointer;white-space:nowrap}
 #cs button[aria-pressed=true]{border-color:var(--c);font-weight:700}#cs i{flex:none;width:22px;height:22px;border-radius:50%}
@@ -35,7 +37,8 @@ h1{font-size:clamp(24px,7.6vw,34px);margin:0}
 .seg button[aria-pressed=true]{background:#fff;color:var(--c);font-weight:700}
 .best{margin-top:18px;min-height:104px}.best .num{font-size:68px;display:block}.best small{font-size:22px}.best p{margin:4px 0 0}
 </style>
-<header><div class="w"><div class="top"><h1>지역화폐 주유소 찾기</h1><button id="cb" aria-expanded="false" aria-controls="cs"><i></i>색상</button></div>
+<header><div class="w"><div class="top"><h1>지역화폐 주유소 찾기</h1><button class="tb" id="cb" aria-expanded="false" aria-controls="cs"><i></i>색상</button><button class="tb" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>공유</button></div>
+<p id="sm" role="status"></p>
 <div id="cs" role="group" aria-label="화면 색상" hidden></div>
 <div class="seg" id="card" role="group" aria-label="카드"><button data-v="">전체</button><button data-v="dj">온통대전</button><button data-v="ok">향수OK카드</button></div>
 <div class="seg" id="fuel" role="group" aria-label="유종"><button data-v="g">휘발유</button><button data-v="d">경유</button><button data-v="p">고급휘발유</button></div>
@@ -68,6 +71,7 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(4
 </style>
 <p id="n">주유소 목록을 불러오는 중…</p><ul id="list"></ul>
 <footer>
+<p><b>개인이 만든 비공식 앱</b>입니다. 대전시, 옥천군, 카드 운영사와 관계가 없습니다.</p>
 <p><b>기름값</b> 오피넷 공개 가격을 <span id="day">최근</span>에 옮긴 것입니다. 실시간이 아니니 주유 전 <a href="https://www.opinet.co.kr/searRgSelect.do">오피넷</a>에서 확인하세요.</p>
 <p><b>온통대전</b> 대전시 가맹점 정보(2026년 11월 6일 기준)와 주소·상호를 대조했습니다. <b>향수OK카드</b> 운영대행사 코나아이의 <a href="https://search.konacard.co.kr/payable-merchants/okcheon">결제 매장 검색</a>(12월 19일 조회) 결과입니다.</p>
 <p>가맹점 등록은 바뀔 수 있고, 매출 기준 등으로 결제가 제한될 수 있습니다. 운영시간은 24시간 여부만 공개돼 있어 나머지는 네이버지도에서 확인합니다. LPG 충전소는 넣지 않았습니다. 메모는 이 기기에만 저장됩니다.</p></footer></main>
@@ -82,6 +86,11 @@ const paint=()=>{$('cs').innerHTML=CL.map(([n,c])=>`<button data-c="${c}" aria-p
 paint();
 $('cb').onclick=()=>{const s=$('cs');s.hidden=!s.hidden;$('cb').setAttribute('aria-expanded',!s.hidden)};
 $('cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.c;document.documentElement.style.setProperty('--c',cc);document.querySelector('meta[name=theme-color]').content=cc;try{localStorage.setItem('fuel-c',cc)}catch{}paint()};
+$('sb').onclick=async()=>{const url=location.origin+location.pathname,d={title:'지역화폐 주유소 찾기',text:'온통대전·향수OK카드로 결제할 수 있는 주유소와 기름값',url},m=$('sm');m.textContent='';
+  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);m.textContent='주소를 복사했어요. 카톡에 붙여 넣으세요.';setTimeout(()=>m.textContent='',5000)}catch{m.textContent='이 주소를 복사해서 보내세요: '+url}};
+// 오래 닫아 뒀다 다시 열면 새 화면과 가격을 받아 온다
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>6e5&&!open)location.reload()});
 let fresh='',S=[],P={},mine={},notes={},open='';
 try{mine=JSON.parse(localStorage.getItem('fuel-n')||'{}')}catch{}
 notes={...mine};
