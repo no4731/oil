@@ -89,6 +89,8 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(4
 <p><b>기름값</b> 오피넷 공개 가격을 <span id="day">최근</span>에 옮긴 것입니다. 실시간이 아니니 주유 전 <a href="https://www.opinet.co.kr/searRgSelect.do">오피넷</a>에서 확인하세요.</p>
 <p><b>온통대전</b> 대전시 가맹점 정보(2026년 11월 6일 기준)와 주소·상호를 대조했습니다. <b>향수OK카드</b> 운영대행사 코나아이의 <a href="https://search.konacard.co.kr/payable-merchants/okcheon">결제 매장 검색</a>(12월 19일 조회) 결과입니다.</p>
 <p>가맹점 등록은 바뀔 수 있고, 매출 기준 등으로 결제가 제한될 수 있습니다. 운영시간은 24시간 여부만 공개돼 있어 나머지는 운영시간 버튼을 눌러 네이버지도에서 확인합니다. LPG 충전소는 넣지 않았습니다. 메모와 즐겨찾기는 이 기기에만 저장됩니다. 내 위치는 이 기기에서 거리를 잴 때만 쓰고 저장하거나 보내지 않습니다. 거리는 직선거리입니다.</p></footer></main>
+<style>#up{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:1.1;display:grid;place-content:center;justify-items:center;gap:1px;box-shadow:0 3px 12px #0005;cursor:pointer;transition:opacity .2s}#up[hidden]{display:none}#up svg{width:20px;height:20px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}</style>
+<button type="button" id="up" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l7-7 7 7"/></svg>위로</button>
 <script type="module">
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BR={SKE:'SK에너지',GSC:'GS칼텍스',HDO:'HD현대오일뱅크',SOL:'S-OIL',RTO:'알뜰주유소',RTX:'알뜰(고속도로)',NHO:'농협알뜰',ETC:'자가상표'},FN={g:'휘발유',d:'경유',p:'고급휘발유'},CN={dj:'온통대전',ok:'향수OK카드'};
@@ -181,6 +183,8 @@ $('me').onclick=()=>{const m=$('gm'),b=$('me');
   e=>{b.disabled=false;m.textContent=e.code===1?'위치 사용이 꺼져 있어요. 아이폰은 설정 → 개인정보 보호 및 보안 → 위치 서비스 → Safari 웹 사이트에서 켜 주세요.':'위치를 찾지 못했어요. 잠시 뒤 다시 누르거나 동네를 골라 주세요.'},
   {timeout:15000,maximumAge:60000})};
 $('q').oninput=e=>{st.q=e.target.value;draw()};
+const upd=()=>{$('up').hidden=scrollY<700};addEventListener('scroll',upd,{passive:true});upd();
+$('up').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('eb').onclick=()=>{const s=$('es');s.hidden=!s.hidden;$('eb').setAttribute('aria-expanded',!s.hidden);$('ei').textContent=s.hidden?'바꾸기':'닫기'};
 const LIM={amt:[.5,100,5],fill:[1,300,40],eff:[1,50,12]},ok=(k,v)=>v>=LIM[k][0]&&v<=LIM[k][1];
 function calc(){ // 금액·리터 칸 중 쓰는 것만 보여 준다
