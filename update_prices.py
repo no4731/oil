@@ -9,7 +9,8 @@ WANT = ["B027", "D047", "B034"]  # 휘발유, 경유, 고급휘발유 (prices.js
 
 
 def get(uid):
-    q = urllib.parse.urlencode({"out": "json", "id": uid, "certkey": KEY})
+    # 안내 문서에는 certkey로 적혀 있지만 2026-12-20 확인 결과 code로 보내야 값이 온다
+    q = urllib.parse.urlencode({"out": "json", "id": uid, "code": KEY})
     last = ""
     for wait in (0, 2, 6):
         time.sleep(wait)
