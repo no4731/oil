@@ -37,6 +37,22 @@ def row(uid, o):
     return "|".join([uid, *map(str, val), at]) if any(val) and at else None
 
 
+def diagnose():
+    """빈 결과일 때 원인을 나눠 본다. 키 값은 출력하지 않는다."""
+    print("키 모양:", "영문·숫자만" if KEY.isalnum() and KEY.isascii() else "다른 글자가 섞여 있음", f"/ {len(KEY)}글자")
+    base = "https://www.opinet.co.kr/api/"
+    for name, path, extra in [("전국 평균", "avgAllPrice.do", {}), ("옥천 포함 시군 코드", "areaCode.do", {"area": "05"}),
+                              ("최저가", "lowTop10.do", {"prodcd": "B027", "cnt": "2"}), ("상세", "detailById.do", {"id": "A0013628"})]:
+        for p in ("certkey", "code"):
+            try:
+                with urllib.request.urlopen(base + path + "?" + urllib.parse.urlencode({"out": "json", p: KEY, **extra}), timeout=20) as r:
+                    t = r.read().decode("utf-8", "replace")
+                print(f"[{name}/{p}] {len(t)}자:", " ".join(t.replace(KEY, "***").split())[:160])
+            except Exception as e:
+                print(f"[{name}/{p}]", type(e).__name__, getattr(e, "code", ""))
+            time.sleep(0.5)
+
+
 def main():
     if not KEY:
         sys.exit("OPINET_KEY가 없습니다. 저장소 Secrets에 인증키를 넣어 주세요.")
@@ -47,6 +63,7 @@ def main():
         r = row(uid, o) if o else None
         rows.append(r) if r else bad.append(f"{uid} {err or '가격 없음'}")
         if i == 4 and not rows:
+            diagnose()
             sys.exit("처음 5곳을 모두 받지 못해 멈춥니다: " + "; ".join(bad))
         time.sleep(0.3)
     print(f"{len(ids)}곳 중 {len(rows)}곳 받음", *bad[:20], sep="\n")
