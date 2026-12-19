@@ -1,6 +1,8 @@
 name: 기름값 갱신
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 22 * * *"  # 한국 시간 매일 아침 7시 17분
   push:
     branches: [main]
     paths: [update_prices.py, .github/workflows/prices.yml]
