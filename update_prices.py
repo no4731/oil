@@ -1,4 +1,4 @@
-"""오피넷 공식 오픈API(detailById)로 stations.json에 있는 주유소 가격을 받아 prices.json을 만든다.
+"""오피넷 유가정보: 공식 오픈API(detailById)로 stations.json에 있는 주유소 가격을 받아 prices.json을 만든다.
 인증키는 환경변수 OPINET_KEY로만 받고 화면이나 파일에 남기지 않는다."""
 import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
