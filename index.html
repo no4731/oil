@@ -123,11 +123,19 @@ function draw(){
   $('best').innerHTML=t?`<span>지금 조건에서 가장 싼 ${FN[st.fuel]}</span><span class="num">${won(t.v)}<small>원</small></span><p><b>${E(t.name)}</b> · ${E(t.addr)}</p>`:'<p>조건에 맞는 주유소가 없어요. 조건을 줄여 보세요.</p>';
   $('n').textContent=`주유소 ${L.length}곳`;$('list').innerHTML=L.map(row).join('');
 }
-for(const k of['card','fuel'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;save();draw()};
+for(const k of['card','fuel'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;if(k==='card')bases();save();draw()};
 // 기준 위치: 구를 고르면 그 구의 동만 보여 준다
+const fits=g=>!st.card||(g==='옥천군')===(st.card==='ok');
+// 카드를 바꾸면 그 카드를 쓰는 지역으로 기준 위치도 맞춘다(지역마다 마지막에 고른 곳을 기억)
+function match(){
+  if(st.base==='me'||!P['옥천군'])return;
+  const g=st.base.split('|')[0];st.last={...st.last,[g==='옥천군'?'ok':'dj']:st.base};
+  if(!fits(g)){const v=st.last[st.card],[a,b]=(v||'').split('|');st.base=lastBase=P[a]?.some(x=>x[0]===b)?v:st.card==='ok'?'옥천군|옥천군청':'동구|'+P['동구'][0][0];$('gm').textContent=''}
+}
 function bases(){
+  match();
   const me=st.base==='me',[g]=st.base.split('|');
-  $('bg').innerHTML=(here?'<option value="me">내 위치</option>':'')+Object.keys(P).map(x=>`<option value="${E(x)}">${x==='옥천군'?'옥천군':'대전 '+E(x)}</option>`).join('');
+  $('bg').innerHTML=(here?'<option value="me">내 위치</option>':'')+Object.keys(P).filter(fits).map(x=>`<option value="${E(x)}">${x==='옥천군'?'옥천군':'대전 '+E(x)}</option>`).join('');
   $('bg').value=me?'me':g;
   const a=P[g]||[];$('base').hidden=me||a.length<2;
   $('base').innerHTML=a.map(x=>`<option value="${E(g+'|'+x[0])}">${E(x[0])}</option>`).join('');
