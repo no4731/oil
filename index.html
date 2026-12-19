@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1213);--ink:light-dark(#23110f,#fbeeea);--sub:light-dark(#6d5450,#cbb0aa);--line:light-dark(#ecd9d5,#472d2c);--red:light-dark(#d3240f,#b3200e);--price:light-dark(#c81f0b,#ff8a74);--soft:light-dark(#fdf0ed,#2b1a1a);--dj:light-dark(#1553b8,#8fb9ff);--ok:light-dark(#7a2a91,#dda2ef)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181515);--ink:light-dark(#1f1715,#f7f1ef);--sub:light-dark(#625552,#c6b9b5);--c:#d3240f;--line:light-dark(color-mix(in srgb,var(--c) 18%,#e8e4e3),color-mix(in srgb,var(--c) 25%,#333));--red:light-dark(var(--c),color-mix(in srgb,var(--c) 85%,#000));--price:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));--soft:light-dark(color-mix(in srgb,var(--c) 8%,#fff),color-mix(in srgb,var(--c) 14%,#1a1616));--dj:light-dark(#1553b8,#8fb9ff);--ok:light-dark(#7a2a91,#dda2ef)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip}
@@ -18,18 +18,25 @@ h1,.num{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-he
 .w{max-width:860px;margin:auto;padding-inline:16px}
 button,select,input,textarea{font:inherit;color:inherit}
 select,input[type=search],textarea{min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px}
-:focus-visible{outline:3px solid #ffb59f;outline-offset:2px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,#fff);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body><script>try{const c=localStorage.getItem("fuel-c");if(/^#[0-9a-f]{6}$/.test(c)){document.documentElement.style.setProperty("--c",c);document.querySelector("meta[name=theme-color]").content=c}}catch{}</script>
 <style>
 header{background:var(--red);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 18px}
-h1{font-size:34px;margin:0 0 14px}
+h1{font-size:clamp(24px,7.6vw,34px);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+#cb{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid #ffffff80;border-radius:22px;background:none;color:#fff;font-size:15px;cursor:pointer}
+#cb i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:conic-gradient(#e5432c,#f0a400,#2a9d4e,#1f6fe0,#8a45c8,#e5432c)}
+#cs{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border-radius:12px;padding:8px;margin-bottom:10px}#cs[hidden]{display:none}
+#cs button{flex:1 0 76px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:2px solid #0000;border-radius:9px;background:none;color:#1f1715;font-size:15px;cursor:pointer;white-space:nowrap}
+#cs button[aria-pressed=true]{border-color:var(--c);font-weight:700}#cs i{flex:none;width:22px;height:22px;border-radius:50%}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#0003;padding:4px;border-radius:10px;margin-bottom:8px}
 .seg button{border:0;background:none;color:#fff;min-height:44px;border-radius:7px;cursor:pointer;font-weight:500;padding:4px}
-.seg button[aria-pressed=true]{background:#fff;color:#b31d0a;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--c);font-weight:700}
 .best{margin-top:18px;min-height:104px}.best .num{font-size:68px;display:block}.best small{font-size:22px}.best p{margin:4px 0 0}
 </style>
-<header><div class="w"><h1>지역화폐 주유소 찾기</h1>
+<header><div class="w"><div class="top"><h1>지역화폐 주유소 찾기</h1><button id="cb" aria-expanded="false" aria-controls="cs"><i></i>색상</button></div>
+<div id="cs" role="group" aria-label="화면 색상" hidden></div>
 <div class="seg" id="card" role="group" aria-label="카드"><button data-v="">전체</button><button data-v="dj">온통대전</button><button data-v="ok">향수OK카드</button></div>
 <div class="seg" id="fuel" role="group" aria-label="유종"><button data-v="g">휘발유</button><button data-v="d">경유</button><button data-v="p">고급휘발유</button></div>
 <div class="best" id="best" aria-live="polite"></div></div></header>
@@ -37,7 +44,7 @@ h1{font-size:34px;margin:0 0 14px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:16px 8px}
 .f label{font-size:14px;color:var(--sub)}.f .all{grid-column:1/-1}
 .ck{display:flex;flex-wrap:wrap;gap:4px 18px}.ck label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);cursor:pointer}
-input[type=checkbox]{width:20px;height:20px;accent-color:#d3240f}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--c)}
 @media(min-width:700px){.f{grid-template-columns:repeat(3,1fr)}}
 </style>
 <main class="w"><div class="f">
@@ -69,6 +76,12 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const BR={SKE:'SK에너지',GSC:'GS칼텍스',HDO:'HD현대오일뱅크',SOL:'S-OIL',RTO:'알뜰주유소',RTX:'알뜰(고속도로)',NHO:'농협알뜰',ETC:'자가상표'},FN={g:'휘발유',d:'경유',p:'고급휘발유'},CN={dj:'온통대전',ok:'향수OK카드'};
 const st={card:'',fuel:'g',gu:'',sort:'price',base:'옥천군|옥천군청',q:'',h24:false,self:false,sure:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('fuel-f')||'{}'))}catch{}
+const CL=[['빨강','#d3240f'],['주황','#b94f00'],['초록','#1b7a3d'],['파랑','#1257c9'],['보라','#7434b0'],['분홍','#c2296b'],['검정','#2b2b2b']];
+let cc=document.documentElement.style.getPropertyValue('--c')||CL[0][1];
+const paint=()=>{$('cs').innerHTML=CL.map(([n,c])=>`<button data-c="${c}" aria-pressed="${c===cc}"><i style="background:${c}"></i>${n}</button>`).join('')};
+paint();
+$('cb').onclick=()=>{const s=$('cs');s.hidden=!s.hidden;$('cb').setAttribute('aria-expanded',!s.hidden)};
+$('cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.c;document.documentElement.style.setProperty('--c',cc);document.querySelector('meta[name=theme-color]').content=cc;try{localStorage.setItem('fuel-c',cc)}catch{}paint()};
 let fresh='',S=[],P={},mine={},notes={},open='';
 try{mine=JSON.parse(localStorage.getItem('fuel-n')||'{}')}catch{}
 notes={...mine};
