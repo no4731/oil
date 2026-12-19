@@ -1,0 +1,32 @@
+name: 가맹점 확인
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 21 28-31 * *"  # 한국 시간 매달 1일 새벽 6시 43분(아래에서 날짜 확인)
+  push:
+    branches: [main]
+    paths: [check_merchants.py]
+permissions:
+  contents: write
+concurrency: merchants
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - id: day
+        run: |
+          if [ "${{ github.event_name }}" != schedule ] || [ "$(TZ=Asia/Seoul date +%d)" = 01 ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+      - if: steps.day.outputs.go == '1'
+        uses: actions/checkout@v4
+      - if: steps.day.outputs.go == '1'
+        run: python3 check_merchants.py
+      - if: steps.day.outputs.go == '1'
+        run: |
+          git config user.name "price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check
+          git diff --cached --quiet && exit 0
+          git commit -m "가맹점 확인 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
