@@ -149,7 +149,7 @@ function row(s){
 <div class="hd"><div><span class="t ${s.card}">${CN[s.card]}${pay==='ok'?' · 결제 확인함':''}</span><h2>${E(s.name)}</h2></div><button class="st" data-s="${s.id}" aria-pressed="${on}" aria-label="${E(s.name)} 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div><p class="ad">${E(s.addr)}</p>
 <p class="m hr">${E(hr)}</p><p class="m">${[BR[s.brand],s.self?'셀프':s.brand?'일반':'',s.tel].filter(Boolean).map(E).join(' · ')}</p>
 ${s.at&&s.at<fresh?`<p class="m">가격 등록일 ${+s.at.slice(5,7)}월 ${+s.at.slice(8,10)}일</p>`:''}
-${pay==='no'?`<p class="warn bad"><b>${CN[s.card]} 결제 안 됨</b>${n.pay?' · 내가 표시함':' · 알려 준 분이 있어요'}</p>`:''}${s.sure||pay?'':`<p class="warn">가맹점 목록에는 ‘${E(s.reg)}’로 올라 있어요. 결제되는지 먼저 물어보세요.</p>`}
+${pay==='no'?`<p class="warn bad"><b>${CN[s.card]} 결제 안 됨</b>${n.pay?' · 내가 표시함':' · 알려 준 분이 있어요'}</p>`:''}${s.out&&!pay?`<p class="warn">최근 가맹점 목록에서 빠졌어요. 결제되는지 먼저 물어보세요.</p>`:''}${s.sure||s.out||pay?'':`<p class="warn">가맹점 목록에는 ‘${E(s.reg)}’로 올라 있어요. 결제되는지 먼저 물어보세요.</p>`}
 ${gain?`<p class="gain">${gain}</p>`:''}</div>
 <div class="a"><a href="${go}">길찾기</a>${/^0[\d-]{8,}$/.test(s.tel)?`<a href="tel:${s.tel.replace(/-/g,'')}">전화</a>`:''}<a href="https://map.naver.com/p/search/${q}">운영시간</a><button data-e="${s.id}" aria-expanded="${open===s.id}">결제·메모</button></div>
 ${open===s.id?`<form class="ed" data-id="${s.id}"><span>${CN[s.card]}로 결제해 보셨나요?</span><div class="py"><button type="button" data-p="ok" aria-pressed="${n.pay==='ok'}">결제됐어요</button><button type="button" data-p="no" aria-pressed="${n.pay==='no'}">안 됐어요</button></div>${n.pay==='no'?'<button type="button" data-t>만든 사람에게 알려 주기</button>':''}<label>운영시간 메모<input type="search" id="eh" maxlength="60" value="${E(n.hours)}" placeholder="예: 06:00~22:00, 일요일 휴무"></label><div><button class="s">메모 저장</button><button type="button" data-c>닫기</button></div><span id="em" role="status"></span></form>`:''}</li>`}
@@ -244,6 +244,7 @@ async function tell(id){ // 서버 없이, 쓰는 사람이 직접 카톡 등으
 }
 try{
   let R;[S,P,R]=await Promise.all(['stations.json','places.json','prices.json'].map(f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})));
+  for(const s of S)if(s.out)s.sure=false;
   const pr=new Map(R.rows.map(x=>{const a=x.split('|');return[a[0],a]}));
   try{const q=await fetch('status.json',{cache:'no-cache'});if(q.ok)NO=(await q.json()).no||{}}catch{}
   S=S.map(s=>{const a=pr.get(s.id);return{...s,g:a?+a[1]:0,d:a?+a[2]:0,p:a?+a[3]:0,at:a?a[4]:''}});
