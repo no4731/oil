@@ -5,7 +5,7 @@ on:
     - cron: "43 21 28-31 * *"  # 한국 시간 매달 1일 새벽 6시 43분(아래에서 날짜 확인)
   push:
     branches: [main]
-    paths: [check_merchants.py, apply_merchants.py, check/okcheon.txt]
+    paths: [check_merchants.py, apply_merchants.py, update_cashback.py, check/okcheon.txt]
 permissions:
   contents: write
 concurrency: merchants
@@ -24,7 +24,7 @@ jobs:
       - if: steps.day.outputs.go == '1'
         env:
           OPINET_KEY: ${{ secrets.OPINET_KEY }}
-        run: pip install -q pyproj && python3 apply_merchants.py
+        run: pip install -q pyproj && python3 apply_merchants.py && python3 update_cashback.py
       - if: steps.day.outputs.go == '1'
         run: |
           git config user.name "price-bot"
