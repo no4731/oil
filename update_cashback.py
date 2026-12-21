@@ -44,15 +44,34 @@ def judge(s, L, X):
     return "no" if same(badn) and not same(good) else "ask"
 
 
+def from_app(s, A):
+    """온통대전 앱에서 확인한 표시. 같은 주소에 상호가 여럿이면 이름이 맞는 것, 아니면 표시가 모두 같을 때만 쓴다."""
+    k, me = key(s["addr"]), norm(s["name"])
+    hit = [r for r in A if (k and r[1] and region(r[1]) == s["gu"] and key(r[1]) == k)]
+    named = [r for r in A if norm(r[0]) in {me, norm(s["reg"])}] if not hit or len({r[2] for r in hit}) > 1 else []
+    if named and (not hit or any(r in hit for r in named) or not named[0][1]):
+        hit = [r for r in named if not hit or r in hit or not r[1]] or named
+    v = {r[2] for r in hit}
+    return ("yes" if v == {"Y"} else "no") if len(v) == 1 else None
+
+
 def main():
     if "--offline" not in sys.argv:
         fetch()
     S = json.loads(Path("stations.json").read_text(encoding="utf-8"))
     L, X = lines("daejeon.txt"), lines("nocash.txt")
+    global APP, APP_DAY
+    f = Path("check/app_cashback.txt")
+    APP = [x.split("|") for x in f.read_text(encoding="utf-8").splitlines() if x.count("|") == 2] if f.exists() else []
+    APP_DAY = (re.search(r"\((\d{4}-\d\d-\d\d)\)", f.read_text(encoding="utf-8")) or [None, ""])[1] if f.exists() else ""
     n = {}
     for s in S:
         if s["card"] == "dj":
             s["cb"] = judge(s, L, X)
+            s.pop("cbapp", None)
+            a = from_app(s, APP)
+            if a:
+                s["cb"], s["cbapp"] = a, APP_DAY
             n[s["cb"]] = n.get(s["cb"], 0) + 1
     Path("stations.json").write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in S) + "\n]\n", encoding="utf-8")
     print(n)
