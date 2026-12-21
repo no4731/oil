@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css"><script src="vendor/leaflet.js"></script><style>.pin{background:var(--c);color:#fff;font:700 12px/1 "Noto Sans KR";padding:5px 6px;border-radius:8px;white-space:nowrap;box-shadow:0 1px 4px #0005;border:2px solid #fff;transform:translate(-50%,-100%);display:inline-block}.pin.no{background:#9a9a9a}.pin.ask{background:#e08a1e}.pin.best{background:#d1342b;font-size:14px}.me{width:16px;height:16px;border-radius:50%;background:#1f63d6;border:3px solid #fff;box-shadow:0 0 0 2px #1f63d6}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181515);--ink:light-dark(#1f1715,#f7f1ef);--sub:light-dark(#625552,#c6b9b5);--c:#a33a29;--p:#ffd3ca;--on:light-dark(color-mix(in srgb,var(--c) 45%,#1f1715),#f7f1ef);--line:light-dark(color-mix(in srgb,var(--c) 18%,#e8e4e3),color-mix(in srgb,var(--c) 25%,#333));--red:light-dark(var(--p),color-mix(in srgb,var(--p) 26%,#1c1818));--price:light-dark(var(--c),var(--p));--soft:light-dark(color-mix(in srgb,var(--p) 34%,#fff),color-mix(in srgb,var(--p) 10%,#1a1616));--dj:light-dark(#1553b8,#8fb9ff);--ok:light-dark(#7a2a91,#dda2ef)}
@@ -84,7 +85,7 @@ input[type=number]{min-height:44px;width:100%;border:1px solid var(--line);borde
 .gain{margin:6px 0 2px;font-size:15px;word-break:keep-all}.gain b{color:var(--price)}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:92px 1fr;gap:4px 14px}
-.pr{font-size:36px;color:var(--price)}.pr .ef{color:var(--ink);font-weight:700}.pr i{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--sub);margin-top:4px}
+.pr{font-size:36px;color:var(--price)}.pr .ch{font-weight:700}.pr .ch small{font-weight:400;font-size:12px}.pr .up{color:#d1342b}.pr .dn{color:#1f63d6}.pr .ef{color:var(--ink);font-weight:700}.pr i{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--sub);margin-top:4px}
 h2{font-size:18px;line-height:1.35;margin:0}.ad{margin:2px 0}.m{font-size:14px;color:var(--sub);margin:2px 0}
 .t{font-weight:700;font-size:14px}.dj{color:var(--dj)}.ok{color:var(--ok)}
 .hr{font-weight:500}.warn{background:var(--soft);padding:8px 10px;border-radius:8px;font-size:14px;margin:6px 0}
@@ -97,7 +98,7 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(4
 <div id="es" hidden><div class="md" id="mode" role="group" aria-label="계산 방법"><button type="button" data-v="won">금액으로</button><button type="button" data-v="lit">리터로</button></div>
 <div class="qk" id="qk"></div>
 <label id="lw">금액 (만원)<input type="number" id="amt" inputmode="decimal" min="0.5" max="100" step="0.5"></label><label id="ll">양 (L)<input type="number" id="fill" inputmode="decimal" min="1" max="300" step="1"></label><label>내 차 연비 (km/L)<input type="number" id="eff" inputmode="decimal" min="1" max="50" step="0.1"></label><label>온통대전 캐시백 (%)<input type="number" id="cbdj" inputmode="decimal" min="0" max="30" step="1"></label><label>향수OK카드 캐시백 (%)<input type="number" id="cbok" inputmode="decimal" min="0" max="30" step="1"></label><p>제일 가까운 주유소와 비교해요. 캐시백을 뺀 실제 값으로 계산하고, 캐시백 안 되는 곳과 확인 필요한 곳은 캐시백 없이 계산해요. 한 달 캐시백 한도를 넘으면 맞지 않아요. <span id="rn"></span> 실제 길은 직선거리의 1.3배로 잡고, 더 가는 왕복 기름값을 뺀 금액입니다.</p></div>
-<p id="n">주유소 목록을 불러오는 중…</p><ul id="list"></ul>
+<div class="md" id="vw" role="group" aria-label="보기" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px"><button type="button" data-v="list" aria-pressed="true">목록</button><button type="button" data-v="map" aria-pressed="false">지도</button></div><div id="mp" hidden style="height:62vh;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px"></div><p id="mh" hidden class="m">핀의 숫자는 캐시백 뺀 가격이에요. 회색은 캐시백 안 되는 곳이에요.</p><p id="n">주유소 목록을 불러오는 중…</p><ul id="list"></ul>
 <footer>
 <p><b>기름값</b> 한국석유공사 <a href="https://www.opinet.co.kr/">오피넷</a> 오픈API에서 <span id="day">최근</span>에 받은 가격입니다. 실시간이 아니니 주유 전 <a href="https://www.opinet.co.kr/searRgSelect.do">오피넷</a>에서 확인하세요.</p>
 <p><b>온통대전</b> 대전시 가맹점 정보(2026년 11월 6일 기준)와 주소·상호를 대조했습니다. <b>향수OK카드</b> 운영대행사 코나아이의 <a href="https://search.konacard.co.kr/payable-merchants/okcheon">결제 매장 검색</a>(2026년 12월 19일 조회) 결과입니다.</p>
@@ -149,7 +150,7 @@ function row(s){
   const hr=n.hours||(s.h24?'24시간 영업':'시간은 네이버지도에서 확인');
   const pay=payOf(s.id),on=fav.includes(s.id),W=x=>won(Math.round(Math.abs(x)/10)*10);
   const gain=s.ref?'제일 가까운 곳이라 비교 기준이에요':s.gain==null||s.save<=0?'':s.gain>=10?`<b>갈 만해요, ${W(s.gain)}원 이득</b><br>캐시백까지 ${W(s.save)}원 아끼고, 더 가는 기름값 ${W(s.road)}원`:s.gain>-10?'더 가는 기름값을 빼면 비슷해요':`싸지만 가는 기름값이 더 들어요 (${W(s.gain)}원 손해)`;
-  return `<li data-id="${s.id}"${pay==='no'?' class="no"':''}><div class="pr num">${s.v?won(s.v):'–'}<i>${s.v?'원/L':'가격 없음'}</i>${s.v?`<i>${st.mode==='won'?`${st.amt}만원 ${(st.amt*1e4/s.v).toFixed(1)}L`:`${st.fill}L ${won(Math.round(s.v*st.fill/100)*100)}원`}</i>`:''}${s.v&&s.e<s.v?`<i class="ef">캐시백 빼면 ${won(Math.round(s.e))}원</i>`:''}${s.km!=null?`<i>${s.km.toFixed(1)}km</i>`:''}</div><div>
+  return `<li data-id="${s.id}"${pay==='no'?' class="no"':''}><div class="pr num">${s.v?won(s.v):'–'}<i>${s.v?'원/L':'가격 없음'}</i>${(c=>c?`<i class="ch ${c>0?'up':'dn'}">${c>0?'▲':'▼'} ${won(Math.abs(c))}원 <small>어제보다</small></i>`:'')(s.v&&s['p'+st.fuel]?s.v-s['p'+st.fuel]:0)}${s.v?`<i>${st.mode==='won'?`${st.amt}만원 ${(st.amt*1e4/s.v).toFixed(1)}L`:`${st.fill}L ${won(Math.round(s.v*st.fill/100)*100)}원`}</i>`:''}${s.v&&s.e<s.v?`<i class="ef">캐시백 빼면 ${won(Math.round(s.e))}원</i>`:''}${s.km!=null?`<i>${s.km.toFixed(1)}km</i>`:''}</div><div>
 <div class="hd"><div><span class="t ${s.card}">${CN[s.card]}${pay==='ok'?' · 캐시백 받아 봄':''}</span><h2>${E(s.name)}</h2></div><button class="st" data-s="${s.id}" aria-pressed="${on}" aria-label="${E(s.name)} 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div><p class="ad">${E(s.addr)}</p>
 <p class="m hr">${E(hr)}</p><p class="m">${[BR[s.brand],s.self?'셀프':s.brand?'일반':'',s.tel].filter(Boolean).map(E).join(' · ')}</p>
 ${s.at&&s.at<fresh?`<p class="m">가격 등록일 ${+s.at.slice(5,7)}월 ${+s.at.slice(8,10)}일</p>`:''}
@@ -157,6 +158,16 @@ ${pay==='no'?`<p class="warn bad"><b>캐시백 안 됨</b>${n.cash||n.pay==='no'
 ${gain?`<p class="gain">${gain}</p>`:''}</div>
 <div class="a"><a href="${go}">길찾기</a>${/^0[\d-]{8,}$/.test(s.tel)?`<a href="tel:${s.tel.replace(/-/g,'')}">전화</a>`:''}<a href="https://map.naver.com/p/search/${q}">운영시간</a><button data-e="${s.id}" aria-expanded="${open===s.id}">캐시백·메모</button></div>
 ${open===s.id?`<form class="ed" data-id="${s.id}"><span>${CN[s.card]} 캐시백 받으셨나요?</span><div class="py"><button type="button" data-p="ok" aria-pressed="${n.cash==='ok'}">받았어요</button><button type="button" data-p="no" aria-pressed="${n.cash==='no'||!n.cash&&n.pay==='no'}">안 됐어요</button></div>${n.cash==='no'||!n.cash&&n.pay==='no'?'<button type="button" data-t>만든 사람에게 알려 주기</button>':''}<label>운영시간 메모<input type="search" id="eh" maxlength="60" value="${E(n.hours)}" placeholder="예: 06:00~22:00, 일요일 휴무"></label><div><button class="s">메모 저장</button><button type="button" data-c>닫기</button></div><span id="em" role="status"></span></form>`:''}</li>`}
+const L_=window.L;let MAP,ML,VW='list';
+const origin=()=>{const [g,n]=st.base.split('|'),b=st.base==='me'?here:(P[g]||[]).find(x=>x[0]===n);return b?{lat:b[1],lng:b[2]}:null};
+function drawMap(L){
+  if(VW!=='map')return;
+  if(!MAP){MAP=L_.map('mp',{zoomControl:true});L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);ML=L_.layerGroup().addTo(MAP)}
+  ML.clearLayers();const pts=[],best=L.filter(s=>s.v&&s.sure).sort((a,b)=>a.e-b.e)[0];
+  for(const s of L){if(!s.lat||!s.v)continue;const pay=payOf(s.id),c=pay==='no'?'no':s.cb==='ask'?'ask':s===best?'best':'';
+    L_.marker([s.lat,s.lng],{icon:L_.divIcon({className:'',html:`<span class="pin ${c}">${won(Math.round(s.e))}</span>`,iconSize:[0,0]}),zIndexOffset:c==='best'?1000:c==='no'?-100:0}).bindPopup(`<b>${E(s.name)}</b><br>${won(s.v)}원${s.e<s.v?` · 캐시백 빼면 ${won(Math.round(s.e))}원`:' · 캐시백 없음'}<br>${s.km!=null?s.km.toFixed(1)+'km · ':''}<a href="https://map.kakao.com/link/to/${encodeURIComponent(s.name)},${s.lat},${s.lng}">길찾기</a>`).addTo(ML);pts.push([s.lat,s.lng])}
+  const o=origin();if(o){L_.marker([o.lat,o.lng],{icon:L_.divIcon({className:'',html:'<div class="me"></div>',iconSize:[16,16]})}).addTo(ML);MAP.setView([o.lat,o.lng],14)}else if(pts.length)MAP.fitBounds(pts,{padding:[20,20]});
+  setTimeout(()=>MAP.invalidateSize(),50)}
 function draw(){
   const L=pick();
   for(const k of['card','fuel'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===st[k]);
@@ -166,8 +177,10 @@ function draw(){
   $('n').textContent=(x=>`주유소 ${L.length}곳`+(x?` 중 캐시백 안 되는 곳 ${x}곳은 맨 아래에 있어요`:''))(L.filter(s=>payOf(s.id)==='no').length);const F=L.filter(s=>fav.includes(s.id)),N=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)==='no'),O=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)!=='no');
   $('list').innerHTML=F.length?'<li class="gh">즐겨찾기</li>'+F.map(row).join('')+(O.length?'<li class="gh">다른 주유소</li>'+O.map(row).join(''):''):O.map(row).join('');
   if(N.length)$('list').insertAdjacentHTML('beforeend','<li class="gh">캐시백 안 되는 곳 '+N.length+'곳</li>'+N.map(row).join(''));
+  drawMap(L);
   $('et').textContent=`${st.mode==='won'?st.amt+'만원':st.fill+'L'} · 연비 ${st.eff} · 캐시백 ${st.card==='ok'?st.cbok:st.card==='dj'?st.cbdj:st.cbdj+'/'+st.cbok}%`;
 }
+$('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;VW=b.dataset.v;for(const x of $('vw').children)x.setAttribute('aria-pressed',x.dataset.v===VW);$('mp').hidden=$('mh').hidden=VW!=='map';$('list').hidden=VW==='map';draw()};
 for(const k of['card','fuel'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;if(k==='card')bases();save();draw()};
 // 기준 위치: 구를 고르면 그 구의 동만 보여 준다
 const fits=g=>!st.card||(g==='옥천군')===(st.card==='ok');
@@ -252,7 +265,8 @@ try{
   const pr=new Map(R.rows.map(x=>{const a=x.split('|');return[a[0],a]}));
   try{const q=await fetch('rates.json',{cache:'no-cache'});if(q.ok){const r=await q.json();for(const c of['dj','ok'])if(r[c]&&ok('cb'+c,+r[c].rate)){RT['cb'+c]=+r[c].rate;if(!st.own?.['cb'+c]){st['cb'+c]=RT['cb'+c];$('cb'+c).value=st['cb'+c]}}$('rn').textContent=`캐시백 비율은 ${+r.checked.slice(5,7)}월 ${+r.checked.slice(8,10)}일에 확인한 값이에요. 직접 고치면 그 값을 계속 써요.`}}catch{}
   try{const q=await fetch('status.json',{cache:'no-cache'});if(q.ok)NO=(await q.json()).no||{}}catch{}
-  S=S.map(s=>{const a=pr.get(s.id);return{...s,g:a?+a[1]:0,d:a?+a[2]:0,p:a?+a[3]:0,at:a?a[4]:''}});
+  let PV=new Map();try{const q=await fetch('prev.json');if(q.ok)PV=new Map((await q.json()).rows.map(x=>{const a=x.split('|');return[a[0],a]}))}catch{}
+  S=S.map(s=>{const a=pr.get(s.id),b=PV.get(s.id);return{...s,g:a?+a[1]:0,d:a?+a[2]:0,p:a?+a[3]:0,at:a?a[4]:'',pg:b?+b[1]:0,pd:b?+b[2]:0,pp:b?+b[3]:0}});
   const [y,m,d]=R.checked.split('-').map(Number);fresh=new Date(Date.UTC(y,m-1,d-1)).toISOString().slice(0,10);
   $('day').textContent=`${y}년 ${m}월 ${d}일`;
   P={옥천군:[['옥천군청',36.3064,127.5713]],...P};

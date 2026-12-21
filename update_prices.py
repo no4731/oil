@@ -71,6 +71,13 @@ def main():
     if len(rows) < len(ids) * 0.8:
         sys.exit("받은 곳이 80%보다 적어 기존 가격을 그대로 둡니다.")
     today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+    try:  # 날짜가 바뀌었으면 지난 가격을 prev.json으로 남긴다(가격 변동 표시용)
+        old = json.load(open("prices.json", encoding="utf-8"))
+        if old.get("checked") != today:
+            with open("prev.json", "w", encoding="utf-8") as f:
+                json.dump(old, f, ensure_ascii=False, indent=0)
+    except (OSError, ValueError):
+        pass
     with open("prices.json", "w", encoding="utf-8") as f:
         json.dump({"checked": today, "rows": rows}, f, ensure_ascii=False, indent=0)
 
