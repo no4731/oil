@@ -1,0 +1,20 @@
+name: 청주페이 주유소 찾기 (한 번)
+on:
+  push:
+    branches: [cheongju]
+    paths: [check/cheongju.txt, build_cheongju.py]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          OPINET_KEY: ${{ secrets.OPINET_KEY }}
+        run: pip install -q pyproj && python3 build_cheongju.py
+      - run: |
+          git config user.name "price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check/cheongju_build.json && git commit -m "청주 찾기 결과 [skip ci]" && git push
