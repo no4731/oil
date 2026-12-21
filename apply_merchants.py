@@ -133,7 +133,7 @@ def main():
     h = Path("index.html").read_text(encoding="utf-8")
     h = re.sub(r"대전시 가맹점 정보\(\d+년 \d+월 \d+일 기준\)", f"대전시 가맹점 정보({int(d[0])}년 {int(d[1])}월 {int(d[2])}일 기준)", h)
     o = (C / "okcheon_date.txt").read_text().strip().split("-")
-    h = re.sub(r"\(\d+년? ?\d*월? ?\d*일? ?조회\)|\(\d+월 \d+일 조회\)", f"({int(o[0])}년 {int(o[1])}월 {int(o[2])}일 조회)", h)
+    h = re.sub(r"\(\d+년? ?\d*월? ?\d*일? ?조회\)|\(\d+월 \d+일 조회\)", f"({int(o[0])}년 {int(o[1])}월 {int(o[2])}일 조회)", h, count=1)
     Path("index.html").write_text(h, encoding="utf-8")
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
