@@ -29,7 +29,7 @@ def search(name):
 core = lambda n: re.sub(r"(셀프)?(주유소|석유|충전소|에너지)", "", norm(n))
 old = json.loads(Path("check/cheongju_build.json").read_text(encoding="utf-8")) if Path("check/cheongju_build.json").exists() else {"found": [], "rows": [], "miss": []}
 found, miss, rows = old["found"], [], old["rows"]
-done = {m["line"] for m in old["miss"]} if old["found"] else None
+done = None  # 전부 다시 (찾은 곳은 id로 겹치지 않게)
 for line in Path("check/cheongju.txt").read_text(encoding="utf-8").splitlines():
     if done is not None and line not in done: continue
     n, a = line.split("|")
@@ -53,6 +53,7 @@ for line in Path("check/cheongju.txt").read_text(encoding="utf-8").splitlines():
                   "reg": "" if core(d["OS_NM"]) == core(n) else n, "lat": round(lat, 5), "lng": round(lng, 5), "cb": "yes"})
     r = up.row(d["UNI_ID"], d)
     if r: rows.append(r)
-uniq = {s["id"]: s for s in found}
+uniq = {}
+for s in found: uniq.setdefault(s["id"], s)
 Path("check/cheongju_build.json").write_text(json.dumps({"found": list(uniq.values()), "rows": sorted(set(rows)), "miss": miss}, ensure_ascii=False, indent=0), encoding="utf-8")
 print("찾음", len(uniq), "못 찾음", len(miss))
