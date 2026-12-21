@@ -3,19 +3,42 @@
 import json, re
 from pathlib import Path
 import update_prices as up
-from apply_merchants import search, norm, KATEC
+import time, urllib.parse, urllib.request
+from apply_merchants import norm, KATEC
 from pyproj import Transformer
 
 T = Transformer.from_crs(KATEC, "EPSG:4326", always_xy=True)
+def search(name):
+    out = {}
+    for q in dict.fromkeys([norm(name), re.sub(r"(셀프)?주유소.*$", "", norm(name))]):
+        if len(q) < 2: continue
+        u = "https://www.opinet.co.kr/api/searchByName.do?" + urllib.parse.urlencode({"out": "json", "code": up.KEY, "osnm": q})
+        for wait in (1, 5, 20, 60):
+            time.sleep(wait)
+            try:
+                with urllib.request.urlopen(u, timeout=30) as r:
+                    oil = json.loads(r.read().decode("utf-8"))["RESULT"]["OIL"]
+                for o in oil if isinstance(oil, list) else [oil]: out[o["UNI_ID"]] = o
+                break
+            except Exception as e:
+                print("검색 다시", type(e).__name__)
+        if any("청주" in (o.get("NEW_ADR") or "") for o in out.values()): break
+    return list(out.values())
+
+
 core = lambda n: re.sub(r"(셀프)?(주유소|석유|충전소|에너지)", "", norm(n))
-found, miss, rows = [], [], []
+old = json.loads(Path("check/cheongju_build.json").read_text(encoding="utf-8")) if Path("check/cheongju_build.json").exists() else {"found": [], "rows": [], "miss": []}
+found, miss, rows = old["found"], [], old["rows"]
+done = {m["line"] for m in old["miss"]} if old["found"] else None
 for line in Path("check/cheongju.txt").read_text(encoding="utf-8").splitlines():
+    if done is not None and line not in done: continue
     n, a = line.split("|")
     road = a.split()[-1]
     gu = a.split()[0]
     cand = [o for o in search(n) if "청주" in (o.get("NEW_ADR") or "")]
     hit = [o for o in cand if road in o["NEW_ADR"].replace(" ", "")] if not road.endswith("동") and not road.endswith("읍") else [o for o in cand if gu in o["NEW_ADR"]]
     if len(hit) > 1:
+        hit = [o for o in hit if "충전소" not in o["OS_NM"]] or hit
         hit = [o for o in hit if core(o["OS_NM"]) == core(n)] or hit
     if len(hit) != 1:
         miss.append({"line": line, "cand": [f'{o["OS_NM"]}|{o.get("NEW_ADR")}' for o in cand][:6]}); continue
