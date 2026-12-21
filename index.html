@@ -70,7 +70,7 @@ h1{flex:1;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:c
 <div class="all" id="bl"><label for="bg">기준 위치</label><div class="br"><select id="bg"></select><select id="base" aria-label="동"></select><button type="button" id="me">내 위치</button></div><p id="gm" role="status"></p></div>
 <label>정렬<select id="sort"><option value="price">싼 순서</option><option value="near">가까운 순서</option><option value="gain">갈 만한 순서</option></select></label>
 <label>검색<input type="search" id="q" placeholder="이름·주소"></label>
-<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="self">셀프만</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label><label><input type="checkbox" id="sure">확인 필요 빼기</label></div></div>
+<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label><label><input type="checkbox" id="sure">확인 필요 빼기</label></div></div>
 <style>
 #n{margin:0;padding:8px 0;font-size:14px;color:var(--sub)}
 #eb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin:6px 0 8px;padding:6px 8px 6px 12px;border:1px solid color-mix(in srgb,var(--price) 50%,transparent);border-radius:12px;background:var(--soft);text-align:start;cursor:pointer}
@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(4
 <script type="module">
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BR={SKE:'SK에너지',GSC:'GS칼텍스',HDO:'HD현대오일뱅크',SOL:'S-OIL',RTO:'알뜰주유소',RTX:'알뜰(고속도로)',NHO:'농협알뜰',ETC:'자가상표'},FN={g:'휘발유',d:'경유',p:'고급휘발유'},CN={dj:'온통대전',ok:'향수OK카드',cj:'청주페이'},CJ=['상당구','서원구','흥덕구','청원구'],REG=g=>g==='옥천군'?'ok':CJ.includes(g)?'cj':'dj';
-const st={card:'',fuel:'g',sort:'price',base:'옥천군|옥천군청',q:'',h24:false,self:false,sure:false,mode:'won',amt:5,fill:40,eff:12,cbdj:13,cbok:12,cbcj:10};
+const st={card:'',fuel:'g',sort:'price',base:'옥천군|옥천군청',q:'',h24:false,sure:false,mode:'won',amt:5,fill:40,eff:12,cbdj:13,cbok:12,cbcj:10};
 try{Object.assign(st,JSON.parse(localStorage.getItem('fuel-f')||'{}'))}catch{}
 const paint=()=>{$('cs').innerHTML=CL.map(([n,p,c])=>`<button data-c="${n}" aria-pressed="${n===cc}"><i style="background:${p};box-shadow:inset 0 0 0 1px ${c}55"></i>${n}</button>`).join('')};
 paint();
@@ -134,7 +134,7 @@ const won=v=>v.toLocaleString('ko-KR');
 const rate=s=>payOf(s.id)==='no'||(s.cb==='ask'&&notes[s.id]?.cash!=='ok')?0:st['cb'+s.card]/100,eff=s=>s.v*(1-rate(s));
 function pick(){
   const [g,n]=st.base.split('|'),b=st.base==='me'?here:(P[g]||[]).find(x=>x[0]===n),q=st.q.replace(/\s/g,'');
-  let L=S.filter(s=>(!st.card||s.card===st.card)&&(!st.h24||s.h24)&&(!st.self||s.self)&&(!st.sure||s.sure)&&(!st.cbo||rate(s)>0)&&(st.fuel!=='p'||s.p))
+  let L=S.filter(s=>(!st.card||s.card===st.card)&&(!st.h24||s.h24)&&(!st.sure||s.sure)&&(!st.cbo||rate(s)>0)&&(st.fuel!=='p'||s.p))
   .map(s=>({...s,v:s[st.fuel],km:b&&s.lat?km([b[1],b[2]],[s.lat,s.lng]):null}));
   // 제일 가까운 곳(ref)에서 넣을 때와 비교한 이득
   const ref=L.filter(s=>s.v&&s.km!=null&&s.sure).sort((a,b)=>a.km-b.km)[0];
@@ -152,7 +152,7 @@ function row(s){
   const gain=s.ref?'제일 가까운 곳이라 비교 기준이에요':s.gain==null||s.save<=0?'':s.gain>=10?`<b>갈 만해요, ${W(s.gain)}원 이득</b><small>캐시백까지 ${W(s.save)}원 아끼고, 더 가는 기름값 ${W(s.road)}원</small>`:s.gain>-10?'더 가는 기름값을 빼면 비슷해요':`싸지만 가는 기름값이 더 들어요 (${W(s.gain)}원 손해)`;
   return `<li data-id="${s.id}"${pay==='no'?' class="no"':''}><div class="pr num">${s.v?won(s.v):'–'}<i>${s.v?'원/L':'가격 없음'}</i>${(c=>c?`<i class="ch ${c>0?'up':'dn'}">${c>0?'▲':'▼'} ${won(Math.abs(c))}원 <small>어제보다</small></i>`:'')(s.v&&s['p'+st.fuel]?s.v-s['p'+st.fuel]:0)}${s.v?`<i>${st.mode==='won'?`${st.amt}만원 ${(st.amt*1e4/s.v).toFixed(1)}L`:`${st.fill}L ${won(Math.round(s.v*st.fill/100)*100)}원`}</i>`:''}${s.v&&s.e<s.v?`<i class="ef">캐시백 빼면 ${won(Math.round(s.e))}원</i>`:''}${s.km!=null?`<i>${s.km.toFixed(1)}km</i>`:''}</div><div>
 <div class="hd"><div><span class="t ${s.card}">${CN[s.card]}${pay==='ok'?' · 캐시백 받아 봄':''}</span><h2>${E(s.name)}</h2></div><button class="st" data-s="${s.id}" aria-pressed="${on}" aria-label="${E(s.name)} 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div><p class="ad">${E(s.addr)}</p>
-<p class="m">${[hr,BR[s.brand],s.self?'셀프':s.brand?'일반':''].filter(Boolean).map(E).join(' · ')}</p>
+<p class="m">${[hr,BR[s.brand]].filter(Boolean).map(E).join(' · ')}</p>
 ${s.at&&s.at<fresh?`<p class="m">가격 등록일 ${+s.at.slice(5,7)}월 ${+s.at.slice(8,10)}일</p>`:''}
 ${pay==='no'?`<p class="warn bad"><b>캐시백 안 됨</b>${n.cash||n.pay==='no'?' · 내가 표시함':NO[s.id]?' · 알려 준 분이 있어요':s.cbapp?' · 온통대전 앱에서 확인':' · 연매출 30억 초과 명단에 있어요'}</p>`:''}${s.out&&!pay?`<p class="warn">최근 가맹점 목록에서 빠졌어요. 결제되는지 먼저 물어보세요.</p>`:''}${s.cb==='ask'&&!pay?`<p class="warn">캐시백 확인 필요 · 같은 주소의 다른 상호가 캐시백 제외 명단에 있어요. 먼저 물어보세요.</p>`:''}${s.sure||s.out||pay||!s.reg?'':`<p class="warn">가맹점 목록에는 ‘${E(s.reg)}’로 올라 있어요. 결제되는지 먼저 물어보세요.</p>`}
 ${gain?`<p class="gain">${gain}</p>`:''}</div>
@@ -201,7 +201,7 @@ function bases(){
 }
 $('bg').onchange=e=>{const v=e.target.value;st.base=v==='me'?'me':v+'|'+P[v][0][0];if(v!=='me')lastBase=st.base;st.sort=$('sort').value='near';$('gm').textContent='';bases();save();draw()};
 for(const k of['sort','base'])$(k).onchange=e=>{st[k]=e.target.value;if(k==='base'){st.sort=$('sort').value='near';if(st.base!=='me')lastBase=st.base;$('gm').textContent=''}save();draw()};
-for(const k of['h24','self','sure','cbo'])$(k).onchange=e=>{st[k]=e.target.checked;save();draw()};
+for(const k of['h24','sure','cbo'])$(k).onchange=e=>{st[k]=e.target.checked;save();draw()};
 $('me').onclick=()=>{const m=$('gm'),b=$('me');
   if(!navigator.geolocation){m.textContent='이 기기에서는 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
   b.disabled=true;m.textContent='위치를 찾는 중…';
@@ -275,6 +275,6 @@ try{
   {const [g,n]=st.base.split('|');if(!P[g]?.some(x=>x[0]===n))st.base=lastBase=P[g]?g+'|'+(P[g].find(x=>x[0]===n?.replace(/\d동$/,'동'))||P[g][0])[0]:'옥천군|옥천군청'}
   P=Object.fromEntries(['옥천군','동구','중구','서구','유성구','대덕구',...CJ].filter(g=>P[g]).map(g=>[g,P[g]]));bases();
   for(const k of['sort']){$(k).value=st[k];if($(k).selectedIndex<0){$(k).selectedIndex=0;st[k]=$(k).value}}
-  for(const k of['h24','self','sure','cbo'])$(k).checked=st[k];draw();
+  for(const k of['h24','sure','cbo'])$(k).checked=st[k];draw();
 }catch{$('n').textContent='목록을 불러오지 못했어요. 새로고침해 주세요.'}
 </script></body></html>
