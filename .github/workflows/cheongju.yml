@@ -1,8 +1,8 @@
-name: 청주페이 주유소 찾기 (한 번)
+name: 청주페이 주유소 좌표 (한 번)
 on:
   push:
     branches: [cheongju]
-    paths: [check/cheongju.txt, build_cheongju.py, dbg_cj.py]
+    paths: [check/cj_new.json, geo_cj.py]
 permissions:
   contents: write
 jobs:
@@ -11,10 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - env:
-          OPINET_KEY: ${{ secrets.OPINET_KEY }}
-        run: pip install -q pyproj && python3 dbg_cj.py && python3 build_cheongju.py
+      - run: python3 geo_cj.py
       - run: |
           git config user.name "price-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add check/cheongju_build.json && git commit -m "청주 찾기 결과 [skip ci]" && git push
+          git add check/cj_geo.json && git commit -m "청주 좌표 [skip ci]" && git push
