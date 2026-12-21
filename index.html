@@ -33,9 +33,9 @@ var cc=CL[0][0];try{var v=localStorage.getItem('fuel-c'),t=CL.find(function(x){r
 </script>
 <style>
 header{background:var(--red);color:var(--on);padding:calc(22px + env(safe-area-inset-top)) 0 18px}
-h1{font-size:clamp(22px,7.2vw,34px);margin:0}
+h1{font-size:clamp(19px,5.2vw,34px);margin:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:14px}
-h1{flex:1;word-break:keep-all}
+h1{flex:1;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .tb{flex:none;width:48px;min-height:48px;padding:4px 0 2px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:10px;background:color-mix(in srgb,var(--price) 15%,transparent);color:var(--on);font-size:13px;line-height:1.2;cursor:pointer}
 .tb i,.tb svg{width:20px;height:20px}.tb i{border-radius:50%;border:2px solid #fff;background:conic-gradient(#e5432c,#f0a400,#2a9d4e,#1f6fe0,#8a45c8,#e5432c)}
 #sm{margin:0 0 10px;background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}#sm:empty{display:none}
@@ -49,32 +49,32 @@ h1{flex:1;word-break:keep-all}
 </style>
 <style>#ins{background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 0 12px}#ins[hidden]{display:none}#ins:not([hidden])+header{padding-top:22px}
 #ins p{margin:0;font-weight:700;font-size:16px}#ins ol{margin:8px 0 0;padding-left:1.4em;font-size:15px}#ins .ib{display:flex;gap:8px;margin-top:10px}
-#ins a,#ins button{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;cursor:pointer}#ins .go{flex:2;background:var(--red);color:var(--on);border-color:color-mix(in srgb,var(--price) 40%,transparent);font-weight:700}#ins [hidden]{display:none}</style>
-<div id="ins" hidden><div class="w"><p id="it"></p><ol id="is" hidden></ol><div class="ib" id="ib"></div></div></div>
-<header><div class="w"><div class="top"><h1>지역화폐 주유소 찾기</h1><button class="tb" id="cb" aria-expanded="false" aria-controls="cs"><i></i>색상</button><button class="tb" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>공유</button></div>
+#ins a,#ins button{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;cursor:pointer}#ins .go{flex:2;background:var(--red);color:var(--on);border-color:color-mix(in srgb,var(--price) 40%,transparent);font-weight:700}#ins .os{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 8px}#ins .os button{min-height:44px;font-size:16px}#ins .os button[aria-pressed=true]{background:var(--red);color:var(--on);font-weight:700;border-color:color-mix(in srgb,var(--price) 40%,transparent)}#ins .br2{display:block;margin-top:10px;font-size:15px}#ins .nt{font-weight:400;font-size:14px;color:var(--sub);margin-top:6px}#ins [hidden]{display:none}</style>
+<div id="ins" hidden><div class="w"><p id="it"></p><div id="is" hidden><div class="os" role="group" aria-label="휴대폰 종류"><button type="button" data-o="ios">아이폰</button><button type="button" data-o="and">갤럭시</button></div><div data-p="ios"><b class="br2">사파리에서</b><ol><li>아래 가운데 <b>공유</b> 버튼(네모에 위 화살표)을 누르세요. 안 보이면 <b>⋯</b> 안에 있어요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝이에요</li></ol><p class="nt">카카오톡에서 열었다면 오른쪽 아래 <b>⋯</b> → <b>다른 브라우저로 열기</b>로 사파리에서 열어 주세요.</p></div><div data-p="and" hidden><b class="br2">삼성 인터넷에서</b><ol><li>아래 오른쪽 <b>≡</b> 메뉴를 누르세요</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요</li><li><b>추가</b>를 누르면 끝이에요</li></ol><b class="br2">크롬에서</b><ol><li>오른쪽 위 <b>⋮</b> 를 누르세요</li><li><b>홈 화면에 추가</b>를 누르세요</li><li><b>설치</b>(또는 <b>추가</b>)를 누르면 끝이에요</li></ol><p class="nt">카카오톡에서 열었다면 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b>를 먼저 눌러 주세요.</p></div></div><div class="ib" id="ib"></div></div></div>
+<header><div class="w"><div class="top"><h1>지역화폐 주유소 찾기</h1><button class="tb" id="cb" aria-expanded="false" aria-controls="cs"><i></i>색상</button><button class="tb" id="ab" aria-label="바탕화면에 앱 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg>앱 추가</button><button class="tb" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>공유</button></div>
 <p id="sm" role="status"></p>
 <div id="cs" role="group" aria-label="화면 색상" hidden></div>
 <div class="seg" id="card" role="group" aria-label="카드"><button data-v="">전체</button><button data-v="dj">온통대전</button><button data-v="ok">향수OK</button><button data-v="cj">청주페이</button></div>
 <div class="seg" id="fuel" role="group" aria-label="유종"><button data-v="g">휘발유</button><button data-v="d">경유</button><button data-v="p">고급휘발유</button></div>
 <div class="best" id="best" aria-live="polite"></div></div></header>
 <style>
-.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:16px 8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding-block:14px 4px}
 .f label{font-size:14px;color:var(--sub)}.f .all{grid-column:1/-1}
-.ck{display:flex;flex-wrap:wrap;gap:4px 18px}.ck label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink);cursor:pointer}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--c)}
+.ck{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}.ck::-webkit-scrollbar{display:none}.ck label{flex:none;white-space:nowrap}.ck label{display:flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);cursor:pointer}.ck label:has(:checked){background:var(--red);color:var(--on);font-weight:700;border-color:color-mix(in srgb,var(--price) 40%,transparent)}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}.ck label:has(:focus-visible){outline:2px solid var(--price)}
 .br{display:flex;gap:8px}.br select{flex:1 1 0;padding-inline:8px 4px}.br [hidden]{display:none}#me{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--red);color:var(--on);font-weight:500;cursor:pointer}#me:disabled{opacity:.6}
 #gm{margin:6px 0 0;font-size:14px;color:var(--sub)}#gm:empty{display:none}
 @media(min-width:700px){.f{grid-template-columns:repeat(3,1fr)}}
 </style>
 <main class="w"><div class="f">
 <div class="all" id="bl"><label for="bg">기준 위치</label><div class="br"><select id="bg"></select><select id="base" aria-label="동"></select><button type="button" id="me">내 위치</button></div><p id="gm" role="status"></p></div>
-<label class="all">정렬<select id="sort"><option value="price">싼 순서 (캐시백 뺀 값)</option><option value="near">가까운 순서</option><option value="gain">갈 만한 순서 (이득 큰 곳부터)</option></select></label>
-<label class="all">이름·주소 검색<input type="search" id="q" placeholder="예: 이원, 유성구, 농협"></label>
-<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="self">셀프만</label><label><input type="checkbox" id="sure">확인 필요한 곳 빼기</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label></div></div>
+<label>정렬<select id="sort"><option value="price">싼 순서</option><option value="near">가까운 순서</option><option value="gain">갈 만한 순서</option></select></label>
+<label>검색<input type="search" id="q" placeholder="이름·주소"></label>
+<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="self">셀프만</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label><label><input type="checkbox" id="sure">확인 필요 빼기</label></div></div>
 <style>
 #n{margin:0;padding:8px 0;font-size:14px;color:var(--sub)}
-#eb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;margin:6px 0 8px;padding:10px 12px 10px 14px;border:2px solid color-mix(in srgb,var(--price) 50%,transparent);border-radius:12px;background:var(--soft);text-align:start;cursor:pointer}
-#eb small{display:block;font-size:14px;color:var(--sub);line-height:1.3}#eb b{font-size:19px;line-height:1.3}#ei{flex:none;border:1px solid color-mix(in srgb,var(--price) 40%,transparent);font-style:normal;font-weight:700;font-size:16px;background:var(--red);color:var(--on);border-radius:8px;padding:9px 14px}
+#eb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin:6px 0 8px;padding:6px 8px 6px 12px;border:1px solid color-mix(in srgb,var(--price) 50%,transparent);border-radius:12px;background:var(--soft);text-align:start;cursor:pointer}
+#eb small{font-size:13px;color:var(--sub);margin-right:6px}#eb b{font-size:15px}#ei{flex:none;border:1px solid color-mix(in srgb,var(--price) 40%,transparent);font-style:normal;font-weight:700;font-size:14px;background:var(--red);color:var(--on);border-radius:8px;padding:6px 10px}
 #es{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--soft);border-radius:10px;padding:12px;margin-bottom:12px}#es[hidden]{display:none}#es label{font-size:14px}#es label[hidden]{display:none}.md,.qk{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .md button,.qk button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;padding:0 2px;cursor:pointer}.md button[aria-pressed=true],.qk button[aria-pressed=true]{background:var(--red);border-color:color-mix(in srgb,var(--price) 40%,transparent);color:var(--on);font-weight:700}
 #es p{grid-column:1/-1;margin:0;font-size:14px;color:var(--sub)}
@@ -82,7 +82,7 @@ input[type=number]{min-height:44px;width:100%;border:1px solid var(--line);borde
 #list .gh{display:block;padding:14px 0 10px;font-weight:700;border-top:1px solid var(--line)}
 .hd{display:flex;align-items:flex-start;gap:4px}.hd>div{flex:1}.st{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:none;color:var(--sub);cursor:pointer;display:grid;place-items:center}.st svg{width:26px;height:26px}.st[aria-pressed=true]{color:var(--price)}.st[aria-pressed=true] path{fill:currentColor}
 .no .pr,.no h2,.no .ad,.no .m{opacity:.55}.bad{color:var(--price)}.py{display:grid!important;grid-template-columns:1fr 1fr}.ed button[aria-pressed=true]{background:var(--red);border-color:color-mix(in srgb,var(--price) 40%,transparent);color:var(--on);font-weight:700}
-.gain{margin:6px 0 2px;font-size:15px;word-break:keep-all}.gain b{color:var(--price)}
+.gain{margin:6px 0 2px;font-size:15px;word-break:keep-all}.gain small{display:block;font-size:13px;color:var(--sub)}.gain b{color:var(--price)}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:92px 1fr;gap:4px 14px}
 .pr{font-size:36px;color:var(--price)}.pr .ch{font-weight:700}.pr .ch small{font-weight:400;font-size:12px}.pr .up{color:#d1342b}.pr .dn{color:#1f63d6}.pr .ef{color:var(--ink);font-weight:700}.pr i{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--sub);margin-top:4px}
@@ -92,19 +92,19 @@ h2{font-size:18px;line-height:1.35;margin:0}.ad{margin:2px 0}.m{font-size:14px;c
 .a{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}.a a,.a button,.ed button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer}
 .a a,.a button{padding:0 4px}.a a:first-child,.ed .s{background:var(--red);border-color:color-mix(in srgb,var(--price) 40%,transparent);color:var(--on)}
 .ed{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:12px;margin-top:8px;display:grid;gap:10px}.ed label{font-size:14px}.ed div{display:flex;gap:8px}
-footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(40px + env(safe-area-inset-bottom));font-size:14px;color:var(--sub)}footer p{margin:0 0 8px}footer a{color:inherit}
+footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(40px + env(safe-area-inset-bottom));font-size:14px;color:var(--sub)}footer p{margin:0 0 8px}footer summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}footer details[open] summary{margin-bottom:6px}footer a{color:inherit}
 </style>
-<button type="button" id="eb" aria-expanded="false" aria-controls="es"><span><small>이득 계산 기준</small><b id="et"></b></span><i id="ei">바꾸기</i></button>
+<button type="button" id="eb" aria-expanded="false" aria-controls="es"><span><small>계산 기준</small><b id="et"></b></span><i id="ei">바꾸기</i></button>
 <div id="es" hidden><div class="md" id="mode" role="group" aria-label="계산 방법"><button type="button" data-v="won">금액으로</button><button type="button" data-v="lit">리터로</button></div>
 <div class="qk" id="qk"></div>
 <label id="lw">금액 (만원)<input type="number" id="amt" inputmode="decimal" min="0.5" max="100" step="0.5"></label><label id="ll">양 (L)<input type="number" id="fill" inputmode="decimal" min="1" max="300" step="1"></label><label>내 차 연비 (km/L)<input type="number" id="eff" inputmode="decimal" min="1" max="50" step="0.1"></label><label>온통대전 캐시백 (%)<input type="number" id="cbdj" inputmode="decimal" min="0" max="30" step="1"></label><label>향수OK카드 캐시백 (%)<input type="number" id="cbok" inputmode="decimal" min="0" max="30" step="1"></label><label>청주페이 캐시백 (%)<input type="number" id="cbcj" inputmode="decimal" min="0" max="30" step="1"></label><p>제일 가까운 주유소와 비교해요. 캐시백을 뺀 실제 값으로 계산하고, 캐시백 안 되는 곳과 확인 필요한 곳은 캐시백 없이 계산해요. 한 달 캐시백 한도를 넘으면 맞지 않아요. <span id="rn"></span> 실제 길은 직선거리의 1.3배로 잡고, 더 가는 왕복 기름값을 뺀 금액입니다.</p></div>
 <div class="md" id="vw" role="group" aria-label="보기" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px"><button type="button" data-v="list" aria-pressed="true">목록</button><button type="button" data-v="map" aria-pressed="false">지도</button></div><div id="mp" hidden style="height:62vh;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px"></div><p id="mh" hidden class="m">핀의 숫자는 캐시백 뺀 가격이에요. 회색은 캐시백 안 되는 곳이에요.</p><p id="n">주유소 목록을 불러오는 중…</p><ul id="list"></ul>
-<footer>
+<footer><details><summary>자료 출처와 안내</summary>
 <p><b>기름값</b> 한국석유공사 <a href="https://www.opinet.co.kr/">오피넷</a> 오픈API에서 <span id="day">최근</span>에 받은 가격입니다. 실시간이 아니니 주유 전 <a href="https://www.opinet.co.kr/searRgSelect.do">오피넷</a>에서 확인하세요.</p>
 <p><b>온통대전</b> 대전시 가맹점 정보(2026년 11월 6일 기준)와 주소·상호를 대조했습니다. <b>향수OK카드</b> 운영대행사 코나아이의 <a href="https://search.konacard.co.kr/payable-merchants/okcheon">결제 매장 검색</a>(2026년 12월 19일 조회) 결과입니다. <b>청주페이</b>도 같은 곳의 <a href="https://search.konacard.co.kr/payable-merchants/cheongju">결제 매장 검색</a>(2026년 12월 21일 조회)과 이름·도로명을 대조했습니다.</p>
 <p><b>캐시백 여부 (2026년 12월 21일 반영)</b> 온통대전 앱 ‘가맹점 찾기’의 ‘캐시백 제공/미제공’ 표시로 맞췄습니다. 앱에서 아직 확인하지 못한 곳은 연매출 30억 초과 명단으로 판단했습니다.</p>
 <p><b>캐시백</b> 비율은 매달 1일 대전시·옥천군 발표를 확인해 바꾸고, ‘바꾸기’에서 직접 고칠 수도 있습니다. 온통대전은 연매출 30억 원을 넘는 가맹점에서 캐시백을 주지 않습니다. 향수OK카드와 청주페이는 같은 명단이 없어 구분하지 못했습니다.</p>
-<p>가맹점 등록과 캐시백 대상은 바뀔 수 있습니다. 운영시간은 24시간 여부만 공개돼 있어 나머지는 운영시간 버튼을 눌러 네이버지도에서 확인합니다. LPG 충전소는 넣지 않았습니다. 메모와 즐겨찾기는 이 기기에만 저장됩니다. 내 위치는 이 기기에서 거리를 잴 때만 쓰고 저장하거나 보내지 않습니다. 거리는 직선거리입니다.</p></footer></main>
+<p>가맹점 등록과 캐시백 대상은 바뀔 수 있습니다. 운영시간은 24시간 여부만 공개돼 있어 나머지는 운영시간 버튼을 눌러 네이버지도에서 확인합니다. LPG 충전소는 넣지 않았습니다. 메모와 즐겨찾기는 이 기기에만 저장됩니다. 내 위치는 이 기기에서 거리를 잴 때만 쓰고 저장하거나 보내지 않습니다. 거리는 직선거리입니다.</p></details></footer></main>
 <style>#up{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border:2px solid color-mix(in srgb,var(--price) 45%,var(--bg));border-radius:50%;background:var(--red);color:var(--on);font-size:13px;font-weight:700;line-height:1.1;display:grid;place-content:center;justify-items:center;gap:1px;box-shadow:0 3px 10px #0003;cursor:pointer;transition:opacity .2s}#up[hidden]{display:none}#up svg{width:20px;height:20px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}</style>
 <button type="button" id="up" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l7-7 7 7"/></svg>위로</button>
 <script type="module">
@@ -147,12 +147,12 @@ function pick(){
 function row(s){
   const n=notes[s.id]||{},q=encodeURIComponent(s.name.replace(/㈜|\(주\)|\(유\)|주식회사/g,'')+' '+s.addr.replace(/\s*\(.*\)/,'').split(' ').slice(0,3).join(' '));
   const go=s.lat?`https://map.kakao.com/link/to/${encodeURIComponent(s.name.replace(/[,/]/g,' '))},${s.lat},${s.lng}`:`https://map.kakao.com/?q=${q}`;
-  const hr=n.hours||(s.h24?'24시간 영업':'시간은 네이버지도에서 확인');
+  const hr=n.hours||(s.h24?'24시간':'');
   const pay=payOf(s.id),on=fav.includes(s.id),W=x=>won(Math.round(Math.abs(x)/10)*10);
-  const gain=s.ref?'제일 가까운 곳이라 비교 기준이에요':s.gain==null||s.save<=0?'':s.gain>=10?`<b>갈 만해요, ${W(s.gain)}원 이득</b><br>캐시백까지 ${W(s.save)}원 아끼고, 더 가는 기름값 ${W(s.road)}원`:s.gain>-10?'더 가는 기름값을 빼면 비슷해요':`싸지만 가는 기름값이 더 들어요 (${W(s.gain)}원 손해)`;
+  const gain=s.ref?'제일 가까운 곳이라 비교 기준이에요':s.gain==null||s.save<=0?'':s.gain>=10?`<b>갈 만해요, ${W(s.gain)}원 이득</b><small>캐시백까지 ${W(s.save)}원 아끼고, 더 가는 기름값 ${W(s.road)}원</small>`:s.gain>-10?'더 가는 기름값을 빼면 비슷해요':`싸지만 가는 기름값이 더 들어요 (${W(s.gain)}원 손해)`;
   return `<li data-id="${s.id}"${pay==='no'?' class="no"':''}><div class="pr num">${s.v?won(s.v):'–'}<i>${s.v?'원/L':'가격 없음'}</i>${(c=>c?`<i class="ch ${c>0?'up':'dn'}">${c>0?'▲':'▼'} ${won(Math.abs(c))}원 <small>어제보다</small></i>`:'')(s.v&&s['p'+st.fuel]?s.v-s['p'+st.fuel]:0)}${s.v?`<i>${st.mode==='won'?`${st.amt}만원 ${(st.amt*1e4/s.v).toFixed(1)}L`:`${st.fill}L ${won(Math.round(s.v*st.fill/100)*100)}원`}</i>`:''}${s.v&&s.e<s.v?`<i class="ef">캐시백 빼면 ${won(Math.round(s.e))}원</i>`:''}${s.km!=null?`<i>${s.km.toFixed(1)}km</i>`:''}</div><div>
 <div class="hd"><div><span class="t ${s.card}">${CN[s.card]}${pay==='ok'?' · 캐시백 받아 봄':''}</span><h2>${E(s.name)}</h2></div><button class="st" data-s="${s.id}" aria-pressed="${on}" aria-label="${E(s.name)} 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div><p class="ad">${E(s.addr)}</p>
-<p class="m hr">${E(hr)}</p><p class="m">${[BR[s.brand],s.self?'셀프':s.brand?'일반':'',s.tel].filter(Boolean).map(E).join(' · ')}</p>
+<p class="m">${[hr,BR[s.brand],s.self?'셀프':s.brand?'일반':''].filter(Boolean).map(E).join(' · ')}</p>
 ${s.at&&s.at<fresh?`<p class="m">가격 등록일 ${+s.at.slice(5,7)}월 ${+s.at.slice(8,10)}일</p>`:''}
 ${pay==='no'?`<p class="warn bad"><b>캐시백 안 됨</b>${n.cash||n.pay==='no'?' · 내가 표시함':NO[s.id]?' · 알려 준 분이 있어요':s.cbapp?' · 온통대전 앱에서 확인':' · 연매출 30억 초과 명단에 있어요'}</p>`:''}${s.out&&!pay?`<p class="warn">최근 가맹점 목록에서 빠졌어요. 결제되는지 먼저 물어보세요.</p>`:''}${s.cb==='ask'&&!pay?`<p class="warn">캐시백 확인 필요 · 같은 주소의 다른 상호가 캐시백 제외 명단에 있어요. 먼저 물어보세요.</p>`:''}${s.sure||s.out||pay||!s.reg?'':`<p class="warn">가맹점 목록에는 ‘${E(s.reg)}’로 올라 있어요. 결제되는지 먼저 물어보세요.</p>`}
 ${gain?`<p class="gain">${gain}</p>`:''}</div>
@@ -178,7 +178,7 @@ function draw(){
   $('list').innerHTML=F.length?'<li class="gh">즐겨찾기</li>'+F.map(row).join('')+(O.length?'<li class="gh">다른 주유소</li>'+O.map(row).join(''):''):O.map(row).join('');
   if(N.length)$('list').insertAdjacentHTML('beforeend','<li class="gh">캐시백 안 되는 곳 '+N.length+'곳</li>'+N.map(row).join(''));
   drawMap(L);
-  $('et').textContent=`${st.mode==='won'?st.amt+'만원':st.fill+'L'} · 연비 ${st.eff} · 캐시백 ${st.card?st['cb'+st.card]:st.cbdj+'/'+st.cbok+'/'+st.cbcj}%`;
+  $('et').textContent=`${st.mode==='won'?st.amt+'만원':st.fill+'L'} · 연비 ${st.eff} ${st.card?' · 캐시백 '+st['cb'+st.card]+'%':''}`;
 }
 $('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;VW=b.dataset.v;for(const x of $('vw').children)x.setAttribute('aria-pressed',x.dataset.v===VW);$('mp').hidden=$('mh').hidden=VW!=='map';$('list').hidden=VW==='map';draw()};
 for(const k of['card','fuel'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;if(k==='card')bases();save();draw()};
@@ -216,8 +216,9 @@ $('q').oninput=e=>{st.q=e.target.value;draw()};
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),kko=/KAKAOTALK/i.test(ua),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
   let hid=false;try{hid=localStorage.getItem('fuel-i')==='1'}catch{}
   const url=location.origin+location.pathname,show=(t,b)=>{$('it').textContent=t;$('ib').innerHTML=b;$('ins').hidden=false};
-  const steps=ios?['아래(또는 ⋯ 안)의 <b>공유</b> 버튼을 누르세요','<b>홈 화면에 추가</b>를 누르세요','<b>추가</b>를 누르면 끝이에요']:['오른쪽 위 <b>⋮</b> 를 누르세요','<b>홈 화면에 추가</b>를 누르세요','<b>추가</b>나 <b>설치</b>를 누르면 끝이에요'];
-  $('is').innerHTML=steps.map(x=>`<li>${x}</li>`).join('');
+  const os=o=>{for(const b of $('is').querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',b.dataset.o===o);for(const d of $('is').querySelectorAll('[data-p]'))d.hidden=d.dataset.p!==o};os(ios?'ios':'and');
+  $('is').onclick=e=>{const b=e.target.closest('[data-o]');if(b)os(b.dataset.o)};
+  $('ab').onclick=()=>{if(!$('ins').hidden&&!$('is').hidden){$('ins').hidden=true;return}show('바탕화면에 두고 앱처럼 쓰세요',`${ev?'<button type="button" class="go" data-n>바로 설치</button>':''}<button type="button" data-x>닫기</button>`);$('is').hidden=false;scrollTo({top:0})};
   const no='<button type="button" data-x>나중에</button>';
   if(!app&&kko)show('바탕화면에 앱으로 두려면 '+(ios?'사파리로':'인터넷 앱으로')+' 열어 주세요',`<a class="go" href="kakaotalk://web/openExternal?url=${encodeURIComponent(url)}">${ios?'사파리로':'인터넷 앱으로'} 열기</a>${no}`);
   else if(!app&&!hid&&(ios||and))show('바탕화면에 두고 앱처럼 쓰세요',`<button type="button" class="go" data-h>방법 보기</button>${no}`);
