@@ -1,6 +1,6 @@
 """대전시 온통대전 가맹점 공공데이터(15178402)에서 주유소만 뽑아 지난번과 비교한다.
 앱 목록(stations.json)은 바꾸지 않는다. 결과는 check/report.json에 남긴다."""
-import csv, http.cookiejar, io, json, re, sys, urllib.parse, urllib.request
+import time, csv, http.cookiejar, io, json, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -10,6 +10,16 @@ op.addheaders = [("User-Agent", "Mozilla/5.0 (oil-app merchant check)"), ("Refer
 
 
 def get(url, data=None):
+    for n in range(4):  # 공공데이터포털이 가끔 늦게 응답해서 몇 번 더 시도한다
+        try:
+            return _get(url, data)
+        except Exception as e:
+            print("다시 시도", n + 1, type(e).__name__)
+            time.sleep(30 * (n + 1))
+    return _get(url, data)
+
+
+def _get(url, data=None):
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None,
                                  headers={"X-Requested-With": "XMLHttpRequest"} if data else {})
     with op.open(req, timeout=60) as r:
