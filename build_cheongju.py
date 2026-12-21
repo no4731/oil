@@ -4,7 +4,7 @@ import json, re
 from pathlib import Path
 import update_prices as up
 import time, urllib.parse, urllib.request
-from apply_merchants import norm, KATEC
+from apply_merchants import norm, KATEC, key
 from pyproj import Transformer
 
 T = Transformer.from_crs(KATEC, "EPSG:4326", always_xy=True)
@@ -37,6 +37,8 @@ for line in Path("check/cheongju.txt").read_text(encoding="utf-8").splitlines():
     gu = a.split()[0]
     cand = [o for o in search(n) if "청주" in (o.get("NEW_ADR") or "")]
     hit = [o for o in cand if road in o["NEW_ADR"].replace(" ", "")] if not road.endswith("동") and not road.endswith("읍") else [o for o in cand if gu in o["NEW_ADR"]]
+    k = key(a)
+    if k: hit = [o for o in cand if key(o.get("NEW_ADR") or "") == k] or hit
     if len(hit) > 1:
         hit = [o for o in hit if "충전소" not in o["OS_NM"]] or hit
         hit = [o for o in hit if core(o["OS_NM"]) == core(n)] or hit
