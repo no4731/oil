@@ -214,7 +214,7 @@ const UPD='2026-12-23',seen=()=>{try{return localStorage.getItem('fuel-u')===UPD
 const tabU=t=>{for(const b of document.querySelectorAll('.nftab button'))b.setAttribute('aria-selected',b.dataset.t===t);$('nfa').hidden=t!=='a';$('nfu').hidden=t!=='u';if(t==='u'){try{localStorage.setItem('fuel-u',UPD)}catch{}markU()}};
 const markU=()=>{const n=!seen();$('nb').classList.toggle('new',n);document.querySelector('.nftab [data-t=u]').classList.toggle('new',n)};
 document.querySelector('.nftab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tabU(b.dataset.t)};markU();
-$('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;VW=b.dataset.v;for(const x of $('vw').children)x.setAttribute('aria-pressed',x.dataset.v===VW);$('mp').hidden=$('mh').hidden=$('rt').hidden=VW!=='map';$('list').hidden=VW==='map';draw()};
+$('vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;VW=b.dataset.v;for(const x of $('vw').children)x.setAttribute('aria-pressed',x.dataset.v===VW);$('mp').hidden=$('mh').hidden=$('rt').hidden=VW!=='map';$('list').hidden=$('n').hidden=VW==='map';draw()};
 for(const k of['card','fuel'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;if(k==='card')bases();save();draw()};
 // 기준 위치: 구를 고르면 그 구의 동만 보여 준다
 const fits=g=>!st.card||REG(g)===st.card;
