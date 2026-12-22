@@ -72,6 +72,8 @@ def main():
             a = from_app(s, APP)
             if a:
                 s["cb"], s["cbapp"] = a, APP_DAY
+            else:  # 앱 캡처에서 '캐시백 제공'을 못 본 곳은 캐시백 안 되는 것으로 본다
+                s["cb"] = "no"
             n[s["cb"]] = n.get(s["cb"], 0) + 1
     Path("stations.json").write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in S) + "\n]\n", encoding="utf-8")
     print(n)
