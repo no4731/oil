@@ -61,7 +61,7 @@ h1{flex:1;min-width:0;white-space:nowrap;margin-right:4px!important}
 <style>
 .f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding-block:14px 4px}
 .f label{font-size:14px;color:var(--sub)}.f .all{grid-column:1/-1}
-.ck{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}.ck::-webkit-scrollbar{display:none}.ck label{flex:none;white-space:nowrap}.ck label{display:flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);cursor:pointer}.ck label:has(:checked){background:var(--red);color:var(--on);font-weight:700;border-color:color-mix(in srgb,var(--price) 40%,transparent)}
+.ck{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:2px}.ck::-webkit-scrollbar{display:none}.ck.all{flex-wrap:wrap;overflow:visible}.ck label{flex:none;white-space:nowrap}.ck label{display:flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);cursor:pointer}.ck label:has(:checked){background:var(--red);color:var(--on);font-weight:700;border-color:color-mix(in srgb,var(--price) 40%,transparent)}
 .ck input{position:absolute;opacity:0;width:1px;height:1px}.ck label:has(:focus-visible){outline:2px solid var(--price)}
 .br{display:flex;gap:8px}.br select{flex:1 1 0;padding-inline:8px 4px}.br [hidden]{display:none}#me{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--red);color:var(--on);font-weight:500;cursor:pointer}#me:disabled{opacity:.6}
 #gm{margin:6px 0 0;font-size:14px;color:var(--sub)}#gm:empty{display:none}
@@ -71,7 +71,7 @@ h1{flex:1;min-width:0;white-space:nowrap;margin-right:4px!important}
 <div class="all" id="bl"><label for="bg">기준 위치</label><div class="br"><select id="bg"></select><select id="base" aria-label="동"></select><button type="button" id="me">내 위치</button></div><p id="gm" role="status"></p></div>
 <label>정렬<select id="sort"><option value="price">싼 순서</option><option value="near">가까운 순서</option><option value="gain">갈 만한 순서</option></select></label>
 <label>검색<input type="search" id="q" placeholder="이름·주소"></label>
-<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label><label><input type="checkbox" id="sure">확인 필요 빼기</label></div></div>
+<div class="ck all"><label><input type="checkbox" id="h24">24시간만</label><label><input type="checkbox" id="cbo">캐시백 되는 곳만</label><label><input type="checkbox" id="sure">확인 필요 빼기</label><label><input type="checkbox" id="mine">내가 표시한 곳</label></div></div>
 <style>
 #n{margin:0;padding:8px 0;font-size:14px;color:var(--sub)}
 #eb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin:6px 0 8px;padding:6px 8px 6px 12px;border:1px solid color-mix(in srgb,var(--price) 50%,transparent);border-radius:12px;background:var(--soft);text-align:start;cursor:pointer}
@@ -139,7 +139,8 @@ let cmp=[];
 const rate=s=>payOf(s.id)==='no'||(s.cb==='ask'&&notes[s.id]?.cash!=='ok')?0:st['cb'+s.card]/100,eff=s=>s.v*(1-rate(s));
 function pick(){
   const [g,n]=st.base.split('|'),b=st.base==='me'?here:(P[g]||[]).find(x=>x[0]===n),q=st.q.replace(/\s/g,'');
-  let L=S.filter(s=>(!st.card||s.card===st.card)&&(!st.h24||s.h24)&&(!st.sure||s.sure)&&(!st.cbo||rate(s)>0)&&(st.fuel!=='p'||s.p))
+  const mk=s=>!!(notes[s.id]?.cash||notes[s.id]?.pay==='no');
+  let L=S.filter(s=>st.mine?mk(s)&&(st.fuel!=='p'||s.p):(!st.card||s.card===st.card)&&(!st.h24||s.h24)&&(!st.sure||s.sure)&&(!st.cbo||rate(s)>0)&&(st.fuel!=='p'||s.p))
   .map(s=>({...s,v:s[st.fuel],km:b&&s.lat?km([b[1],b[2]],[s.lat,s.lng]):null}));
   // 제일 가까운 곳(ref)에서 넣을 때와 비교한 이득
   const ref=L.filter(s=>s.v&&s.km!=null&&s.sure).sort((a,b)=>a.km-b.km)[0];
@@ -180,7 +181,7 @@ function draw(){
   $('bl').hidden=false;
   const t=L.filter(s=>s.v&&s.sure&&s.at>=fresh).sort((a,b)=>a.e-b.e)[0];
   $('best').innerHTML=t?`<span>캐시백까지 따져 가장 싼 ${FN[st.fuel]}</span><span class="num">${won(Math.round(t.e))}<small>원</small></span><p><b>${E(t.name)}</b> · ${E(t.addr)}${t.e<t.v?` · 주유기 가격 ${won(t.v)}원`:' · 캐시백 없음'}</p>`:'<p>조건에 맞는 주유소가 없어요. 조건을 줄여 보세요.</p>';
-  $('n').textContent=(x=>`주유소 ${L.length}곳`+(x?` 중 캐시백 안 되는 곳 ${x}곳은 맨 아래에 있어요`:''))(L.filter(s=>payOf(s.id)==='no').length);const F=L.filter(s=>fav.includes(s.id)),N=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)==='no'),O=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)!=='no');
+  $('n').textContent=st.mine?(L.length?`내가 표시한 곳 ${L.length}곳 · [캐시백·메모]에서 누른 버튼을 한 번 더 누르면 지워져요`:'내가 표시한 곳이 없어요'):(x=>`주유소 ${L.length}곳`+(x?` 중 캐시백 안 되는 곳 ${x}곳은 맨 아래에 있어요`:''))(L.filter(s=>payOf(s.id)==='no').length);const F=L.filter(s=>fav.includes(s.id)),N=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)==='no'),O=L.filter(s=>!fav.includes(s.id)&&payOf(s.id)!=='no');
   $('list').innerHTML=F.length?'<li class="gh">즐겨찾기</li>'+F.map(row).join('')+(O.length?'<li class="gh">다른 주유소</li>'+O.map(row).join(''):''):O.map(row).join('');
   if(N.length)$('list').insertAdjacentHTML('beforeend','<li class="gh">캐시백 안 되는 곳 '+N.length+'곳</li>'+N.map(row).join(''));
   drawMap(L);
@@ -207,7 +208,7 @@ function bases(){
 }
 $('bg').onchange=e=>{const v=e.target.value;st.base=v==='me'?'me':v+'|'+P[v][0][0];if(v!=='me')lastBase=st.base;st.sort=$('sort').value='near';$('gm').textContent='';bases();save();draw()};
 for(const k of['sort','base'])$(k).onchange=e=>{st[k]=e.target.value;if(k==='base'){st.sort=$('sort').value='near';if(st.base!=='me')lastBase=st.base;$('gm').textContent=''}save();draw()};
-for(const k of['h24','sure','cbo'])$(k).onchange=e=>{st[k]=e.target.checked;save();draw()};
+for(const k of['h24','sure','cbo','mine'])$(k).onchange=e=>{st[k]=e.target.checked;save();draw()};
 $('me').onclick=()=>{const m=$('gm'),b=$('me');
   if(!navigator.geolocation){m.textContent='이 기기에서는 위치를 쓸 수 없어요. 동네를 골라 주세요.';return}
   b.disabled=true;m.textContent='위치를 찾는 중…';
@@ -309,6 +310,6 @@ try{
   {const [g,n]=st.base.split('|');if(!P[g]?.some(x=>x[0]===n))st.base=lastBase=P[g]?g+'|'+(P[g].find(x=>x[0]===n?.replace(/\d동$/,'동'))||P[g][0])[0]:'옥천군|옥천군청'}
   P=Object.fromEntries(['옥천군','동구','중구','서구','유성구','대덕구',...CJ].filter(g=>P[g]).map(g=>[g,P[g]]));bases();
   for(const k of['sort']){$(k).value=st[k];if($(k).selectedIndex<0){$(k).selectedIndex=0;st[k]=$(k).value}}
-  for(const k of['h24','sure','cbo'])$(k).checked=st[k];draw();
+  st.mine=false;for(const k of['h24','sure','cbo','mine'])$(k).checked=st[k];draw();
 }catch{$('n').textContent='목록을 불러오지 못했어요. 새로고침해 주세요.'}
 </script></body></html>
