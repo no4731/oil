@@ -191,8 +191,8 @@ function ofm(osm){
   const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre/maplibre-gl.css';document.head.append(l);
   js('vendor/maplibre/maplibre-gl.js').then(()=>js('vendor/maplibre/leaflet-maplibre-gl.js')).then(()=>{
     const g=L_.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles'}).addTo(MAP),m=g.getMaplibreMap();
-    const t=setTimeout(()=>MAP.removeLayer(g),10000);
-    m.once('load',()=>{clearTimeout(t);
+    let ok=0;const off=()=>{if(!ok){ok=1;clearTimeout(t);MAP.removeLayer(g)}},t=setTimeout(off,10000);m.on('error',off);
+    m.once('load',()=>{if(ok)return;ok=1;clearTimeout(t);
       for(const y of m.getStyle().layers){const f=y.layout&&y.layout['text-field'];if(f&&JSON.stringify(f).includes('name'))m.setLayoutProperty(y.id,'text-field',['coalesce',['get','name:ko'],['get','name']])}
       MAP.removeLayer(osm)})
   }).catch(()=>{})
